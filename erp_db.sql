@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.0
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 11, 2025 at 09:07 PM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Generation Time: Jul 16, 2025 at 03:16 PM
+-- Server version: 10.4.25-MariaDB
+-- PHP Version: 8.1.10
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -35,18 +35,23 @@ CREATE TABLE `customer` (
   `last_name` varchar(50) NOT NULL,
   `contact_no` varchar(10) NOT NULL,
   `district` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `customer`
 --
 
 INSERT INTO `customer` (`id`, `title`, `first_name`, `middle_name`, `last_name`, `contact_no`, `district`) VALUES
-(1, 'Mr', 'Saman', 'Shantha', 'Kumara', '0724468955', '5'),
-(2, 'Mr', 'Ruwan', 'Nishantha', 'Bandara', '0786598526', '7'),
-(3, 'Mrs', 'Nishani', 'Dhammika', 'Bandara', '0753256589', '6'),
-(4, 'Miss', 'Samanthi', 'Kumari', 'Kulathunga', '0762354576', '22'),
-(5, 'Mr', 'Wimukthi', 'Tharaka', 'Dharmarathne', '0712040785', '10');
+(10, 'Mr', 'Rizal', 'Saputra', 'Mahendra', '8123456789', '1'),
+(11, 'Mrs', 'Ayu', 'Dewi', 'Permata', '8213456789', '2'),
+(12, 'Mr', 'Fajar', 'Setia', 'Budi', '8734598723', '13'),
+(13, 'Mrs', 'Aulia', 'Permata', 'Sari', '8490224857', '4'),
+(14, 'Mr', 'Zaki', 'Hakim', 'Kencana', '8433490234', '6'),
+(15, 'Mrs', 'Dwi', 'Putri', 'Anjani', '8477291568', '19'),
+(16, 'Mrs', 'Nur', 'Cahaya', 'Putri', '8392074623', '11'),
+(17, 'Mrs', 'Putri', 'Dwi', 'Sanjani', '8374600123', '3'),
+(18, 'Mr', 'Bagas', 'Wirawan', 'Prakoso', '8476390876', '12'),
+(19, 'Mr', 'Reihan ', 'Kencana', 'Surya', '8374098123', '18');
 
 -- --------------------------------------------------------
 
@@ -58,38 +63,38 @@ CREATE TABLE `district` (
   `district` varchar(50) DEFAULT NULL,
   `active` varchar(10) DEFAULT NULL,
   `id` int(10) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `district`
 --
 
 INSERT INTO `district` (`district`, `active`, `id`) VALUES
-('Ampara', 'yes', 1),
-('Anuradhapura', 'yes', 2),
-('Badulla', 'yes', 3),
-('Batticaloa', 'yes', 4),
-('Colombo', 'yes', 5),
-('Galle', 'yes', 6),
-('Gampaha', 'yes', 7),
-('Hambantota', 'yes', 8),
-('Jaffna', 'yes', 9),
-('Kalutara', 'yes', 10),
-('Kandy', 'yes', 11),
-('Kegalle', 'yes', 12),
-('Kilinochchi', 'yes', 13),
-('Kurunegala', 'yes', 14),
-('Mannar', 'yes', 15),
-('Matale', 'yes', 16),
-('Matara', 'yes', 17),
-('Moneragala', 'yes', 18),
-('Mullaitivu', 'yes', 19),
-('Nuwara Eliya', 'yes', 20),
-('Polonnaruwa', 'yes', 21),
-('Puttalam', 'yes', 22),
-('Rathnapura', 'yes', 23),
-('Trincomalee', 'yes', 24),
-('Vavuniya', 'yes', 25);
+('Jakarta', 'yes', 1),
+('Surabaya', 'yes', 2),
+('Bandung', 'yes', 3),
+('Medan', 'yes', 4),
+('Semarang', 'yes', 5),
+('Makassar', 'yes', 6),
+('Palembang', 'yes', 7),
+('Tangerang', 'yes', 8),
+('Depok', 'yes', 9),
+('Bekasi', 'yes', 10),
+('Bogor', 'yes', 11),
+('Malang', 'yes', 12),
+('Padang', 'yes', 13),
+('Pekanbaru', 'yes', 14),
+('Denpasar', 'yes', 15),
+('Yogyakarta', 'yes', 16),
+('Banjarmasin', 'yes', 17),
+('Samarinda', 'yes', 18),
+('Pontianak', 'yes', 19),
+('Manado', 'yes', 20),
+('Balikpapan', 'yes', 21),
+('Jayapura', 'yes', 22),
+('Mataram', 'yes', 23),
+('Kendari', 'yes', 24),
+('Ambon', 'yes', 25);
 
 -- --------------------------------------------------------
 
@@ -105,7 +110,7 @@ CREATE TABLE `invoice` (
   `customer` varchar(10) NOT NULL,
   `item_count` varchar(50) NOT NULL,
   `amount` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `invoice`
@@ -134,7 +139,7 @@ CREATE TABLE `invoice_master` (
   `quantity` varchar(50) NOT NULL,
   `unit_price` varchar(50) NOT NULL,
   `amount` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `invoice_master`
@@ -168,19 +173,38 @@ CREATE TABLE `item` (
   `item_name` varchar(20) NOT NULL,
   `quantity` varchar(20) NOT NULL,
   `unit_price` varchar(20) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `item`
 --
 
 INSERT INTO `item` (`id`, `item_code`, `item_category`, `item_subcategory`, `item_name`, `quantity`, `unit_price`) VALUES
-(1, 'JK007', '1', '1', 'HP Laser printer', '10', '5000'),
-(2, 'CS6656', '2', '3', 'Lenovo Ideapad 300', '5', '75000'),
-(3, 'KL9956', '3', '5', 'Samsung touch displa', '6', '18500'),
-(4, 'HH7565', '4', '1', 'Colour ink', '5', '2500'),
-(5, 'SM3534', '2', '2', 'Dell latitude', '5', '58500'),
-(6, 'KM6526', '3', '5', 'Samsung headset', '50', '750.50');
+(14, 'ITM-001', '1', '1', 'HP DeskJet Ink Advan', '12', '699000'),
+(15, 'ITM-002', '2', '2', 'Dell Inspiron 3520 i', '70', '6799000'),
+(16, 'ITM-003', '2', '3', 'Lenovo IdeaPad Slim ', '50', '5499000'),
+(17, 'ITM-004', '3', '5', 'Samsung Galaxy Buds ', '20', '1199000'),
+(18, 'ITM-005', '2', '4', 'Acer Aspire 5 A514', '60', '7299000'),
+(19, 'ITM-006', '4', '1', 'HP Ink Bottle 682 Bl', '25', '110000'),
+(20, 'ITM-007', '3', '2', 'Dell 65W AC Adapter', '100', '350000'),
+(21, 'ITM-008', '3', '3', 'Lenovo Wireless Mous', '30', '250000'),
+(22, 'ITM-009', '1', '5', 'Samsung M2070 Laser ', '40', '1999000'),
+(23, 'ITM-010', '5', '4', 'Acer Cartridge C11', '150', '199000'),
+(24, 'ITM-011', '2', '1', 'HP Pavilion 15-eg303', '30', '10999000'),
+(25, 'ITM-012', '5', '2', 'Dell Ink Cartridge S', '120', '299000'),
+(26, 'ITM-013', '4', '3', 'Lenovo Ink Bottle 65', '180', '135000'),
+(27, 'ITM-014', '3', '5', 'Samsung Portable SSD', '80', '1899000'),
+(28, 'ITM-015', '3', '4', 'Acer 27\" Monitor KA2', '66', '2299000'),
+(29, 'ITM-016', '1', '1', 'HP Smart Tank 500 Pr', '50', '2699000'),
+(30, 'ITM-017', '2', '2', 'Dell Latitude 3420 i', '40', '9299000'),
+(31, 'ITM-018', '2', '3', 'Lenovo ThinkPad E14 ', '60', '11499000'),
+(32, 'ITM-019', '3', '5', 'Samsung Galaxy Tab A', '100', '2899000'),
+(33, 'ITM-020', '5', '4', 'Acer Ink Cartridge 2', '90', '185000'),
+(34, 'ITM-021', '4', '1', 'HP GT52 Ink Bottle C', '140', '120000'),
+(35, 'ITM-022', '3', '2', 'Dell Active Pen PN57', '70', '899000'),
+(36, 'ITM-023', '3', '3', 'Lenovo Legion M300 G', '110', '450000'),
+(37, 'ITM-024', '1', '5', 'Samsung Xpress SL-M2', '30', '1899000'),
+(38, 'ITM-025', '2', '4', 'Acer Aspire 3 A314 R', '50', '6799000');
 
 -- --------------------------------------------------------
 
@@ -191,7 +215,7 @@ INSERT INTO `item` (`id`, `item_code`, `item_category`, `item_subcategory`, `ite
 CREATE TABLE `item_category` (
   `id` int(11) NOT NULL,
   `category` varchar(100) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `item_category`
@@ -213,7 +237,7 @@ INSERT INTO `item_category` (`id`, `category`) VALUES
 CREATE TABLE `item_subcategory` (
   `id` int(11) NOT NULL,
   `sub_category` varchar(100) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `item_subcategory`
@@ -237,14 +261,16 @@ CREATE TABLE `users` (
   `username` varchar(50) NOT NULL,
   `name` varchar(100) NOT NULL,
   `password` varchar(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `users`
 --
 
 INSERT INTO `users` (`id`, `username`, `name`, `password`) VALUES
-(2, 'admin', 'Tharaka Dharmarathne ', '$2y$10$eOGUhHT/LdwSuy65IE.yROlHT8j/.WYwXb6Hqw8NZ9cfR2Hcj98s6');
+(2, 'admin', 'Tharaka Dharmarathne ', '$2y$10$eOGUhHT/LdwSuy65IE.yROlHT8j/.WYwXb6Hqw8NZ9cfR2Hcj98s6'),
+(3, 'admin123', 'admin kece', '$2y$10$DBFhbfK29txOaJwMOrAtU.z/f43EtLEenVYVfrz0lvI4IwwSyOXUC'),
+(4, 'wahyusinggih@gmail.com', 'Wahyu Singgih', '$2y$10$ayWT4PHK/0mvWbADhU9BouIuDu5FVDDE4T2pCX6QGkFAFsF746Nl2');
 
 --
 -- Indexes for dumped tables
@@ -307,7 +333,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `customer`
 --
 ALTER TABLE `customer`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT for table `district`
@@ -331,7 +357,7 @@ ALTER TABLE `invoice_master`
 -- AUTO_INCREMENT for table `item`
 --
 ALTER TABLE `item`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=39;
 
 --
 -- AUTO_INCREMENT for table `item_category`
@@ -349,7 +375,7 @@ ALTER TABLE `item_subcategory`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

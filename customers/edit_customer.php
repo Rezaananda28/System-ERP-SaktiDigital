@@ -14,7 +14,7 @@ if (!isset($_GET['id'])) {
 
 $customer_id = $_GET['id'];
 
-// Fetch customer data
+// Fetch customer
 $sql = "SELECT * FROM customer WHERE id = :customer_id";
 $stmt = $conn->prepare($sql);
 $stmt->bindParam(':customer_id', $customer_id);
@@ -32,7 +32,7 @@ $stmt = $conn->prepare($sql);
 $stmt->execute();
 $districts = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// Handle form submission
+// Handle form submit
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $title = $_POST['title'];
     $first_name = $_POST['first_name'];
@@ -67,46 +67,75 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Customer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
     <style>
         body {
             display: flex;
-            background-color: #f0f2f5;
+            margin: 0;
+            background-color: #0a1f44;
+            font-family: 'Segoe UI', sans-serif;
         }
+
         .sidebar {
             width: 260px;
             height: 100vh;
-            background: #343a40;
-            padding-top: 20px;
-            position: fixed;
+            background-color: #0d163a;
+            padding: 25px 15px;
             color: white;
+            position: fixed;
         }
+
         .sidebar h4 {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 30px;
+            font-weight: bold;
         }
+
         .sidebar a {
-            color: white;
-            text-decoration: none;
             display: block;
             padding: 12px 20px;
+            margin-bottom: 8px;
+            color: #cfd8dc;
             font-size: 16px;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s;
         }
+
         .sidebar a:hover, .sidebar .active {
-            background-color: #495057;
-            border-left: 4px solid #ffcc00;
+            background-color: #1d2f6f;
+            color: #ffffff;
         }
+
+        .sidebar .sub-menu {
+            padding-left: 20px;
+            font-size: 15px;
+            color: #b0bec5;
+        }
+
         .content {
-            margin-left: 270px;
-            padding: 30px;
+            margin-left: 260px;
+            padding: 40px;
             width: 100%;
+            background-color: #e9f2ff;
+            min-height: 100vh;
         }
-        .card {
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+        h2 {
+            color: #0a1f44;
+            margin-bottom: 30px;
+        }
+
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
     </style>
 </head>
@@ -114,65 +143,69 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <!-- Sidebar -->
     <div class="sidebar">
-        <h4>Admin Panel</h4>
+        <h4>F1 ERP SaktiDigital</h4>
         <a href="../index.php"><i class="fa-solid fa-gauge"></i> Dashboard</a>
         <a href="#" class="active"><i class="fa-solid fa-users"></i> Manage Customers</a>
-        <a href="add_customer.php" class="sub-menu active">- Add Customer</a>
-        <a href="list_customers.php" class="sub-menu">- View Customers</a>
+        <a href="add_customer.php" class="sub-menu">+ Add Customer</a>
+        <a href="list_customers.php" class="sub-menu">📋 View Customers</a>
         <a href="#"><i class="fa-solid fa-box"></i> Manage Items</a>
-        <a href="../items/add_item.php" class="sub-menu">- Add Item</a>
-        <a href="../items/list_items.php" class="sub-menu">- View Items</a>
+        <a href="../items/add_item.php" class="sub-menu">+ Add Item</a>
+        <a href="../items/list_items.php" class="sub-menu">📦 View Items</a>
         <a href="../reports/reports.php"><i class="fa-solid fa-chart-line"></i> Reports</a>
         <a href="../logout.php"><i class="fa-solid fa-sign-out-alt"></i> Logout</a>
     </div>
 
     <!-- Content -->
     <div class="content">
-        <h2 class="mb-4">Edit Customer</h2>
-        <div class="card p-4">
-            <form action="" method="POST">
+        <h2><i class="fa fa-user-pen"></i> Edit Customer</h2>
+        <div class="form-container">
+            <form method="POST">
                 <div class="mb-3">
                     <label for="title" class="form-label">Title</label>
-                    <select name="title" id="title" class="form-control" required>
-                        <option value="Mr" <?= ($customer['title'] == 'Mr') ? 'selected' : '' ?>>Mr</option>
-                        <option value="Mrs" <?= ($customer['title'] == 'Mrs') ? 'selected' : '' ?>>Mrs</option>
-                        <option value="Miss" <?= ($customer['title'] == 'Miss') ? 'selected' : '' ?>>Miss</option>
-                        <option value="Dr" <?= ($customer['title'] == 'Dr') ? 'selected' : '' ?>>Dr</option>
+                    <select name="title" id="title" class="form-select" required>
+                        <?php foreach (['Mr', 'Mrs', 'Miss', 'Dr'] as $opt): ?>
+                            <option value="<?= $opt ?>" <?= $customer['title'] == $opt ? 'selected' : '' ?>><?= $opt ?></option>
+                        <?php endforeach; ?>
                     </select>
                 </div>
+
                 <div class="mb-3">
-                    <label for="first_name" class="form-label">First Name</label>
-                    <input type="text" name="first_name" id="first_name" class="form-control" value="<?= htmlspecialchars($customer['first_name']) ?>" required>
+                    <label class="form-label">First Name</label>
+                    <input type="text" name="first_name" class="form-control" value="<?= htmlspecialchars($customer['first_name']) ?>" required>
                 </div>
+
                 <div class="mb-3">
-                    <label for="middle_name" class="form-label">Middle Name</label>
-                    <input type="text" name="middle_name" id="middle_name" class="form-control" value="<?= htmlspecialchars($customer['middle_name']) ?>">
+                    <label class="form-label">Middle Name</label>
+                    <input type="text" name="middle_name" class="form-control" value="<?= htmlspecialchars($customer['middle_name']) ?>">
                 </div>
+
                 <div class="mb-3">
-                    <label for="last_name" class="form-label">Last Name</label>
-                    <input type="text" name="last_name" id="last_name" class="form-control" value="<?= htmlspecialchars($customer['last_name']) ?>" required>
+                    <label class="form-label">Last Name</label>
+                    <input type="text" name="last_name" class="form-control" value="<?= htmlspecialchars($customer['last_name']) ?>" required>
                 </div>
+
                 <div class="mb-3">
-                    <label for="contact_number" class="form-label">Contact Number</label>
-                    <input type="text" name="contact_number" id="contact_number" class="form-control" value="<?= htmlspecialchars($customer['contact_no']) ?>" required>
+                    <label class="form-label">Contact Number</label>
+                    <input type="text" name="contact_number" class="form-control" value="<?= htmlspecialchars($customer['contact_no']) ?>" required>
                 </div>
+
                 <div class="mb-3">
-                    <label for="district" class="form-label">District</label>
-                    <select name="district" id="district" class="form-control" required>
-                        <?php foreach ($districts as $d) : ?>
-                            <option value="<?= $d['id'] ?>" <?= ($customer['district'] == $d['id']) ? 'selected' : '' ?>>
+                    <label class="form-label">District</label>
+                    <select name="district" class="form-select" required>
+                        <?php foreach ($districts as $d): ?>
+                            <option value="<?= $d['id'] ?>" <?= $customer['district'] == $d['id'] ? 'selected' : '' ?>>
                                 <?= htmlspecialchars($d['district']) ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
                 </div>
+
                 <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Update</button>
-                <a href="list_customers.php" class="btn btn-secondary"><i class="fa fa-times"></i> Cancel</a>
+                <a href="list_customers.php" class="btn btn-secondary"><i class="fa fa-arrow-left"></i> Cancel</a>
             </form>
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
 

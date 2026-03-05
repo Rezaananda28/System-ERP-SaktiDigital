@@ -20,106 +20,147 @@ $customers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Customer List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
     <style>
         body {
             display: flex;
-            background-color: #f0f2f5;
-            font-family: 'Arial', sans-serif;
+            margin: 0;
+            background-color: #0a1f44;
+            font-family: 'Segoe UI', sans-serif;
         }
+
         .sidebar {
             width: 260px;
             height: 100vh;
-            background: #343a40;
-            padding-top: 20px;
-            position: fixed;
+            background-color: #0d163a;
+            padding: 25px 15px;
             color: white;
+            position: fixed;
         }
+
         .sidebar h4 {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 30px;
+            font-weight: bold;
         }
+
         .sidebar a {
-            color: white;
-            text-decoration: none;
             display: block;
             padding: 12px 20px;
+            margin-bottom: 8px;
+            color: #cfd8dc;
             font-size: 16px;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s;
         }
+
         .sidebar a:hover, .sidebar .active {
-            background-color: #495057;
-            border-left: 4px solid #ffcc00;
+            background-color: #1d2f6f;
+            color: #ffffff;
         }
+
+        .sidebar .sub-menu {
+            padding-left: 20px;
+            font-size: 15px;
+            color: #b0bec5;
+        }
+
         .content {
-            margin-left: 270px;
-            padding: 30px;
+            margin-left: 260px;
+            padding: 40px;
             width: 100%;
+            background-color: #e9f2ff;
+            min-height: 100vh;
         }
-        .table-responsive {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+        h2 {
+            color: #0a1f44;
+            margin-bottom: 30px;
+        }
+
+        .table-wrapper {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .btn-warning, .btn-danger {
+            font-size: 14px;
         }
     </style>
 </head>
 <body>
-    <!-- Sidebar -->
+
     <div class="sidebar">
-        <h4>Admin Panel</h4>
+        <h4>F1 ERP SaktiDigital</h4>
         <a href="../index.php"><i class="fa-solid fa-gauge"></i> Dashboard</a>
         <a href="#" class="active"><i class="fa-solid fa-users"></i> Manage Customers</a>
-        <a href="add_customer.php" class="sub-menu active">- Add Customer</a>
-        <a href="list_customers.php" class="sub-menu">- View Customers</a>
+        <a href="add_customer.php" class="sub-menu">+ Add Customer</a>
+        <a href="list_customers.php" class="sub-menu active">📋 View Customers</a>
         <a href="#"><i class="fa-solid fa-box"></i> Manage Items</a>
-        <a href="../items/add_item.php" class="sub-menu">- Add Item</a>
-        <a href="../items/list_items.php" class="sub-menu">- View Items</a>
+        <a href="../items/add_item.php" class="sub-menu">+ Add Item</a>
+        <a href="../items/list_items.php" class="sub-menu">📦 View Items</a>
         <a href="../reports/reports.php"><i class="fa-solid fa-chart-line"></i> Reports</a>
         <a href="../logout.php"><i class="fa-solid fa-sign-out-alt"></i> Logout</a>
     </div>
-    
-    <!-- Content -->
+
     <div class="content">
-        <h2 class="mb-4">Customer List</h2>
-        <div class="table-responsive">
-            <table class="table table-bordered table-striped">
-                <thead class="table-dark">
-                    <tr>
-                        <th>ID</th>
-                        <th>Title</th>
-                        <th>First Name</th>
-                        <th>Middle Name</th>
-                        <th>Last Name</th>
-                        <th>Contact Number</th>
-                        <th>District</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($customers as $customer) : ?>
+        <h2><i class="fa-solid fa-address-book"></i> Customer List</h2>
+
+        <div class="table-wrapper">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark text-center">
                         <tr>
-                            <td><?= htmlspecialchars($customer['id']); ?></td>
-                            <td><?= htmlspecialchars($customer['title']); ?></td>
-                            <td><?= htmlspecialchars($customer['first_name']); ?></td>
-                            <td><?= htmlspecialchars($customer['middle_name'] ?: '-'); ?></td>
-                            <td><?= htmlspecialchars($customer['last_name']); ?></td>
-                            <td><?= htmlspecialchars($customer['contact_no']); ?></td>
-                            <td><?= htmlspecialchars($customer['district'] ?: 'Unknown'); ?></td>
-                            <td>
-                                <a href='edit_customer.php?id=<?= $customer['id']; ?>' class='btn btn-warning btn-sm'><i class="fa fa-edit"></i> Edit</a>
-                                <a href='delete_customer.php?id=<?= $customer['id']; ?>' class='btn btn-danger btn-sm' onclick='return confirm("Are you sure?")'><i class="fa fa-trash"></i> Delete</a>
-                            </td>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>First Name</th>
+                            <th>Middle Name</th>
+                            <th>Last Name</th>
+                            <th>Contact No</th>
+                            <th>District</th>
+                            <th>Actions</th>
                         </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody class="text-center">
+                        <?php foreach ($customers as $customer): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($customer['id']); ?></td>
+                                <td><?= htmlspecialchars($customer['title']); ?></td>
+                                <td><?= htmlspecialchars($customer['first_name']); ?></td>
+                                <td><?= htmlspecialchars($customer['middle_name'] ?: '-'); ?></td>
+                                <td><?= htmlspecialchars($customer['last_name']); ?></td>
+                                <td><?= htmlspecialchars($customer['contact_no']); ?></td>
+                                <td><?= htmlspecialchars($customer['district'] ?: 'Unknown'); ?></td>
+                                <td>
+                                    <a href="edit_customer.php?id=<?= $customer['id']; ?>" class="btn btn-warning btn-sm">
+                                        <i class="fa fa-edit"></i> Edit
+                                    </a>
+                                    <a href="delete_customer.php?id=<?= $customer['id']; ?>" class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Are you sure?')">
+                                        <i class="fa fa-trash"></i> Delete
+                                    </a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                        <?php if (empty($customers)) : ?>
+                            <tr>
+                                <td colspan="8" class="text-center text-muted">No customer data found.</td>
+                            </tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
 

@@ -52,76 +52,147 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Item</title>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+
     <style>
         body {
             display: flex;
-            background-color: #f0f2f5;
+            background-color: #0a1f44;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
         }
+
         .sidebar {
             width: 260px;
             height: 100vh;
-            background: #343a40;
-            padding-top: 20px;
+            background: #0d163a;
+            padding: 25px 15px;
             position: fixed;
             color: white;
         }
+
         .sidebar h4 {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 30px;
+            font-weight: bold;
+            color: #ffffff;
         }
+
         .sidebar a {
-            color: white;
-            text-decoration: none;
             display: block;
             padding: 12px 20px;
+            margin-bottom: 8px;
+            color: #cfd8dc;
             font-size: 16px;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s;
         }
+
         .sidebar a:hover, .sidebar .active {
-            background-color: #495057;
-            border-left: 4px solid #ffcc00;
+            background-color: #1d2f6f;
+            color: #ffffff;
         }
+
+        .sidebar i {
+            margin-right: 10px;
+        }
+
+        .sub-menu {
+            display: none;
+            padding-left: 20px;
+        }
+
         .content {
-            margin-left: 270px;
-            padding: 30px;
+            margin-left: 260px;
+            padding: 40px;
             width: 100%;
+            background-color: #e9f2ff;
+            min-height: 100vh;
         }
+
         .card {
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            color: #0a1f44;
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .btn-primary {
+            background-color: #1d74f5;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #155dc1;
+        }
+
+        .btn-secondary {
+            background-color: #888;
+            border: none;
+        }
+
+        .btn-secondary:hover {
+            background-color: #666;
         }
     </style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll(".toggle-menu").forEach(toggle => {
+                toggle.addEventListener("click", function () {
+                    const submenu = this.nextElementSibling;
+                    submenu.style.display = submenu.style.display === "block" ? "none" : "block";
+                });
+            });
+        });
+    </script>
 </head>
+
 <body>
+
+    <!-- Sidebar -->
     <div class="sidebar">
-        <h4>Admin Panel</h4>
+        <h4>F1 ERP SaktiDigital</h4>
         <a href="../index.php" class="active"><i class="fa-solid fa-gauge"></i> Dashboard</a>
         <a href="#" class="toggle-menu"><i class="fa-solid fa-users"></i> Manage Customers</a>
         <div class="sub-menu">
-            <a href="../customers/add_customer.php">- Add Customer</a>
-            <a href="../customers/list_customers.php">- View Customers</a>
+            <a href="../customers/add_customer.php">+ Add Customer</a>
+            <a href="../customers/list_customers.php">🔍 View Customers</a>
         </div>
         <a href="#" class="toggle-menu"><i class="fa-solid fa-box"></i> Manage Items</a>
         <div class="sub-menu">
-            <a href="add_item.php">- Add Item</a>
-            <a href="list_items.php">- View Items</a>
+            <a href="add_item.php">+ Add Item</a>
+            <a href="list_items.php">📦 View Items</a>
         </div>
         <a href="../reports/reports.php"><i class="fa-solid fa-chart-line"></i> Reports</a>
         <a href="../logout.php"><i class="fa-solid fa-sign-out-alt"></i> Logout</a>
     </div>
 
+    <!-- Content -->
     <div class="content">
-        <h2 class="mb-4">Add Item</h2>
-        <div class="card p-4">
-            <form action="" method="POST">
+        <div class="card">
+            <h2>Add New Item</h2>
+            <form method="POST">
                 <div class="mb-3">
                     <label for="item_code" class="form-label">Item Code</label>
                     <input type="text" name="item_code" id="item_code" class="form-control" required>
                 </div>
                 <div class="mb-3">
                     <label for="item_category" class="form-label">Item Category</label>
-                    <select name="item_category" id="item_category" class="form-control" required>
+                    <select name="item_category" id="item_category" class="form-select" required>
                         <option value="">Select Category</option>
                         <?php foreach ($categories as $category) : ?>
                             <option value="<?= $category['id'] ?>"><?= $category['category'] ?></option>
@@ -130,7 +201,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 </div>
                 <div class="mb-3">
                     <label for="item_subcategory" class="form-label">Item Subcategory</label>
-                    <select name="item_subcategory" id="item_subcategory" class="form-control" required>
+                    <select name="item_subcategory" id="item_subcategory" class="form-select" required>
                         <option value="">Select Subcategory</option>
                         <?php foreach ($subcategories as $subcategory) : ?>
                             <option value="<?= $subcategory['id'] ?>"><?= $subcategory['sub_category'] ?></option>
@@ -154,7 +225,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </form>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>
 
